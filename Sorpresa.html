@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Sorpresa ❤️</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; font-family: sans-serif; }
+        #fondo { 
+            position: fixed; width: 100%; height: 100%; 
+            background: url('https://i.postimg.cc/520Bns5G/IMG-20260206-WA0018.jpg') center/cover; 
+            filter: brightness(0.4); 
+        }
+        h1 { 
+            position: relative; z-index: 10; color: white; text-align: center; 
+            margin-top: 40vh; font-size: 35px; text-shadow: 0 0 15px #ff4d6d; padding: 15px;
+        }
+        canvas { position: absolute; top: 0; left: 0; z-index: 5; }
+        #btn { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); 
+            z-index: 100; padding: 20px 30px; background: #ff4d6d; color: white; 
+            border: none; border-radius: 50px; cursor: pointer; font-size: 18px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="fondo"></div>
+    <canvas id="canvas"></canvas>
+    <h1 id="texto" style="display:none">¡ERES LO MEJOR QUE ME HA PASADO! ❤️</h1>
+    <button id="btn" onclick="iniciar()">Toca aquí, Ashley ❤️</button>
+    
+    <audio id="musica" loop><source src="https://files.catbox.moe/0dqzkw.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function iniciar(){
+            document.getElementById('btn').style.display='none';
+            document.getElementById('texto').style.display='block';
+            document.getElementById('musica').play();
+            const c=document.getElementById('canvas');
+            const ctx=c.getContext('2d');
+            c.width=window.innerWidth; c.height=window.innerHeight;
+            let p=[];
+            function anim(){
+                ctx.clearRect(0,0,c.width,c.height);
+                if(Math.random()<0.08){
+                    let x=Math.random()*c.width, y=Math.random()*c.height/2;
+                    for(let i=0;i<35;i++) p.push({x,y,vx:(Math.random()-0.5)*12,vy:(Math.random()-0.5)*12,a:1});
+                }
+                p.forEach((it,i)=>{
+                    it.x+=it.vx; it.y+=it.vy; it.vy+=0.12; it.a-=0.015;
+                    if(it.a<=0) p.splice(i,1);
+                    ctx.fillStyle='rgba(255,77,109,'+it.a+')';
+                    ctx.beginPath(); ctx.arc(it.x,it.y,3,0,7); ctx.fill();
+                });
+                requestAnimationFrame(anim);
+            }
+            anim();
+        }
+    </script>
+</body>
+</html>
